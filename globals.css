@@ -1,0 +1,141 @@
+"use client";
+import { useState } from "react";
+
+const TABS = [
+  {
+    id: "sales",
+    label: "Sales Overview",
+    title: "Sales Intelligence — FY 2024–25",
+    kpis: [
+      { label: "Total Revenue", value: "₹4.82 Cr", change: "↑ 14.2% YoY", color: "#60a5fa", up: true },
+      { label: "Billed Outlets", value: "2,341", change: "↑ 187 new", color: "#22d3ee", up: true },
+      { label: "Lines per Bill", value: "8.4", change: "↑ 1.2 pts", color: "#a78bfa", up: true },
+      { label: "Fill Rate", value: "96.8%", change: "↑ 2.1%", color: "#10b981", up: true },
+    ],
+    bars: [45, 60, 52, 75, 68, 88, 72, 95],
+    regions: [
+      { name: "North", pct: 88, val: "₹1.82Cr" },
+      { name: "West", pct: 72, val: "₹1.41Cr" },
+      { name: "South", pct: 55, val: "₹0.98Cr" },
+      { name: "East", pct: 32, val: "₹0.61Cr" },
+    ],
+  },
+  {
+    id: "inventory",
+    label: "Inventory",
+    title: "Inventory Intelligence — Live",
+    kpis: [
+      { label: "Total SKUs", value: "1,247", change: "↑ 8 new", color: "#60a5fa", up: true },
+      { label: "Dead Stock %", value: "3.2%", change: "↓ 4.1% improved", color: "#10b981", up: true },
+      { label: "Reorder Alerts", value: "43", change: "Needs attention", color: "#f59e0b", up: false },
+      { label: "Warehouse Fill", value: "74%", change: "Optimal range", color: "#22d3ee", up: true },
+    ],
+    bars: [80, 65, 90, 55, 70, 85, 60, 75],
+    regions: [
+      { name: "FMCG", pct: 92, val: "₹2.1Cr" },
+      { name: "Beverages", pct: 78, val: "₹1.8Cr" },
+      { name: "Food", pct: 81, val: "₹1.6Cr" },
+      { name: "Personal Care", pct: 65, val: "₹1.2Cr" },
+    ],
+  },
+  {
+    id: "credit",
+    label: "Credit Tracking",
+    title: "Credit & Receivables — Current",
+    kpis: [
+      { label: "Total Outstanding", value: "₹38.4L", change: "↓ 6.2% vs LM", color: "#60a5fa", up: true },
+      { label: "Overdue >60d", value: "₹8.1L", change: "↑ Needs action", color: "#ef4444", up: false },
+      { label: "Collection Rate", value: "91.4%", change: "↑ 3.2%", color: "#10b981", up: true },
+      { label: "At-Risk Parties", value: "14", change: "Flagged", color: "#f59e0b", up: false },
+    ],
+    bars: [95, 80, 60, 40, 30, 20, 15, 10],
+    regions: [
+      { name: "0–30 days", pct: 95, val: "₹18.2L" },
+      { name: "31–60 days", pct: 60, val: "₹12.1L" },
+      { name: "61–90 days", pct: 30, val: "₹5.4L" },
+      { name: ">90 days", pct: 15, val: "₹2.7L" },
+    ],
+  },
+];
+
+export function DashboardPreview() {
+  const [activeTab, setActiveTab] = useState(0);
+  const tab = TABS[activeTab];
+
+  return (
+    <div className="w-full">
+      {/* Tabs */}
+      <div className="flex gap-2 mb-4 flex-wrap">
+        {TABS.map((t, i) => (
+          <button
+            key={t.id}
+            onClick={() => setActiveTab(i)}
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all border ${
+              activeTab === i
+                ? "bg-blue border-blue text-white"
+                : "border-border text-text-2 hover:border-blue/50 hover:text-text bg-transparent"
+            }`}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Dashboard panel */}
+      <div className="bg-surface border border-border-2 rounded-2xl overflow-hidden shadow-2xl">
+        {/* Header */}
+        <div className="bg-bg-3 border-b border-border px-5 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-1.5">
+            <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
+            <div className="w-2.5 h-2.5 rounded-full bg-amber" />
+            <div className="w-2.5 h-2.5 rounded-full bg-green" />
+          </div>
+          <span className="text-xs text-text-3 font-mono">{tab.title}</span>
+          <span className="text-xs text-text-3 font-mono">Auto-refresh ON</span>
+        </div>
+
+        {/* KPIs */}
+        <div className="grid grid-cols-2 md:grid-cols-4 border-b border-border">
+          {tab.kpis.map((kpi) => (
+            <div key={kpi.label} className="p-4 border-r border-border last:border-r-0">
+              <div className="text-[10px] text-text-3 uppercase tracking-widest mb-1">{kpi.label}</div>
+              <div className="text-xl font-bold tracking-tight" style={{ color: kpi.color }}>{kpi.value}</div>
+              <div className={`text-[11px] mt-0.5 ${kpi.up ? "text-green" : "text-danger"}`}>{kpi.change}</div>
+            </div>
+          ))}
+        </div>
+
+        {/* Chart + Regions */}
+        <div className="grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+          {/* Bar chart */}
+          <div className="md:col-span-2 p-5">
+            <div className="text-[10px] text-text-3 uppercase tracking-widest mb-4">Weekly Performance</div>
+            <div className="flex items-end gap-1.5 h-24">
+              {tab.bars.map((h, i) => (
+                <div key={i} className="flex-1 rounded-t transition-all duration-500"
+                  style={{ height: `${h}%`, background: "linear-gradient(180deg, #3b82f6, rgba(59,130,246,0.25))" }} />
+              ))}
+            </div>
+          </div>
+
+          {/* Regions */}
+          <div className="p-5">
+            <div className="text-[10px] text-text-3 uppercase tracking-widest mb-4">Breakdown</div>
+            <div className="flex flex-col gap-3">
+              {tab.regions.map((r) => (
+                <div key={r.name} className="flex items-center gap-2 text-sm">
+                  <span className="text-text-3 text-xs w-20 shrink-0">{r.name}</span>
+                  <div className="flex-1 h-1.5 bg-border rounded-full overflow-hidden">
+                    <div className="h-full rounded-full bg-gradient-to-r from-blue to-cyan transition-all duration-700"
+                      style={{ width: `${r.pct}%` }} />
+                  </div>
+                  <span className="text-xs text-text-3 shrink-0 font-mono">{r.val}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StratEdge — Intelligence Behind Distribution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06080f;
+  --bg2:#0b0e1a;
+  --bg3:#0f1220;
+  --surface:#131729;
+  --surface2:#181d30;
+  --border:#1e2440;
+  --border2:#252d4a;
+  --blue:#3b82f6;
+  --blue2:#60a5fa;
+  --cyan:#06b6d4;
+  --cyan2:#22d3ee;
+  --purple:#8b5cf6;
+  --purple2:#a78bfa;
+  --text:#f0f4ff;
+  --text2:#94a3b8;
+  --text3:#64748b;
+  --green:#10b981;
+  --amber:#f59e0b;
+  --red:#ef4444;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* GRID BG */
+.grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+
+/* GLOW */
+.glow-blue{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(ellipse, rgba(59,130,246,0.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+.glow-purple{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(ellipse, rgba(139,92,246,0.12) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:60px;
+  background:rgba(6,8,15,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:1.1rem;font-weight:700;letter-spacing:-0.02em;
+}
+.logo-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:700;color:#fff;letter-spacing:0;
+}
+.nav-links{display:flex;gap:1.5rem;font-size:0.875rem;color:var(--text2)}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{
+  padding:0.4rem 1rem;border-radius:6px;font-size:0.875rem;font-weight:500;
+  background:var(--blue);color:#fff;transition:opacity .2s;
+}
+.nav-cta:hover{opacity:0.85}
+
+/* HERO */
+.hero{
+  position:relative;min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:80px 1.5rem 4rem;overflow:hidden;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0.3rem 0.9rem;border-radius:999px;
+  border:1px solid var(--border2);
+  background:var(--surface);
+  font-size:0.75rem;color:var(--text2);margin-bottom:1.5rem;
+  animation:fadeUp .6s ease both;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green)}
+.hero h1{
+  font-size:clamp(2.4rem,6vw,4.5rem);
+  font-weight:700;letter-spacing:-0.04em;
+  line-height:1.05;margin-bottom:1.2rem;
+  animation:fadeUp .6s .1s ease both;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--blue2),var(--cyan),var(--purple2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:var(--text2);
+  max-width:580px;margin:0 auto 2rem;
+  animation:fadeUp .6s .2s ease both;
+  font-weight:300;
+}
+.hero-btns{
+  display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp .6s .3s ease both;margin-bottom:3.5rem;
+}
+.btn-primary{
+  padding:0.65rem 1.4rem;border-radius:8px;font-size:0.9rem;font-weight:600;
+  background:var(--blue);color:#fff;border:none;cursor:pointer;transition:all .2s;
+}
+.btn-primary:hover{background:#2563eb;transform:translateY(-1px)}
+.btn-ghost{
+  padding:0.65rem 1.4rem;border-radius:8px;font-size:0.9rem;font-weight:500;
+  background:transparent;color:var(--text);border:1px solid var(--border2);cursor:pointer;transition:all .2s;
+}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+
+/* DASHBOARD PREVIEW */
+.dash-preview{
+  width:100%;max-width:900px;margin:0 auto;
+  border-radius:16px;border:1px solid var(--border2);
+  background:var(--surface);overflow:hidden;
+  animation:fadeUp .8s .4s ease both;
+  box-shadow:0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03) inset;
+}
+.dash-topbar{
+  display:flex;align-items:center;gap:0.5rem;
+  padding:0.75rem 1rem;border-bottom:1px solid var(--border);
+  background:var(--bg3);
+}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dash-title{font-size:0.75rem;color:var(--text3);margin-left:auto}
+.dash-body{padding:1rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem}
+.kpi-card{
+  background:var(--bg2);border-radius:10px;padding:0.85rem;
+  border:1px solid var(--border);
+}
+.kpi-label{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem}
+.kpi-val{font-size:1.5rem;font-weight:700;letter-spacing:-0.03em;color:var(--text)}
+.kpi-change{font-size:0.7rem;margin-top:0.15rem}
+.kpi-up{color:var(--green)}
+.kpi-down{color:var(--red)}
+.dash-chart-row{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr;gap:0.75rem}
+.chart-card{
+  background:var(--bg2);border-radius:10px;padding:0.85rem;
+  border:1px solid var(--border);
+}
+.chart-label{font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem}
+.bar-chart{display:flex;align-items:flex-end;gap:6px;height:80px}
+.bar{
+  flex:1;border-radius:4px 4px 0 0;transition:opacity .3s;
+  background:linear-gradient(180deg,var(--blue),rgba(59,130,246,0.3));
+}
+.bar:hover{opacity:0.7}
+.pie-wrap{display:flex;align-items:center;gap:1rem}
+.pie-svg{flex-shrink:0}
+.pie-legend{font-size:0.65rem;color:var(--text2);display:flex;flex-direction:column;gap:4px}
+.pie-leg-item{display:flex;align-items:center;gap:4px}
+.pie-dot{width:6px;height:6px;border-radius:50%}
+
+/* SECTION */
+section{position:relative;padding:5rem 1.5rem;overflow:hidden}
+.container{max-width:1100px;margin:0 auto}
+.section-tag{
+  display:inline-block;font-size:0.7rem;font-weight:600;
+  text-transform:uppercase;letter-spacing:0.12em;
+  color:var(--blue);margin-bottom:1rem;
+}
+.section-h{
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:700;
+  letter-spacing:-0.03em;line-height:1.1;margin-bottom:1rem;
+}
+.section-sub{font-size:1rem;color:var(--text2);max-width:560px;font-weight:300}
+.center{text-align:center}
+.center .section-sub{margin:0 auto}
+
+/* STATS ROW */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:12px;
+  overflow:hidden;margin-top:3rem;
+}
+.stat-item{
+  background:var(--surface);padding:2rem 1.5rem;text-align:center;
+}
+.stat-num{
+  font-size:2.5rem;font-weight:700;letter-spacing:-0.05em;
+  background:linear-gradient(135deg,var(--blue2),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:0.8rem;color:var(--text3);margin-top:0.25rem}
+
+/* PROBLEMS */
+.problems-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;margin-top:3rem;
+}
+.prob-card{
+  background:var(--surface);padding:1.75rem;
+  transition:background .2s;
+}
+.prob-card:hover{background:var(--surface2)}
+.prob-icon{
+  width:40px;height:40px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1rem;
+}
+.prob-h{font-size:0.95rem;font-weight:600;margin-bottom:0.4rem}
+.prob-p{font-size:0.8rem;color:var(--text2);line-height:1.55}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.svc-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:1.5rem;
+  transition:all .25s;cursor:default;
+  position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(59,130,246,0.07),transparent);
+  opacity:0;transition:opacity .25s;
+}
+.svc-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{font-size:1.5rem;margin-bottom:1rem}
+.svc-h{font-size:0.95rem;font-weight:600;margin-bottom:0.4rem}
+.svc-p{font-size:0.8rem;color:var(--text2);line-height:1.55}
+.svc-tag{
+  display:inline-block;margin-top:0.75rem;
+  font-size:0.65rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--blue);border:1px solid rgba(59,130,246,0.3);
+  border-radius:4px;padding:0.15rem 0.5rem;
+}
+
+/* DASHBOARD SHOWCASE */
+.dash-showcase{margin-top:3rem}
+.dash-tabs{display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap}
+.dash-tab{
+  padding:0.4rem 1rem;border-radius:6px;font-size:0.8rem;cursor:pointer;
+  border:1px solid var(--border);color:var(--text2);
+  transition:all .2s;background:transparent;
+}
+.dash-tab.active,.dash-tab:hover{
+  background:var(--blue);color:#fff;border-color:var(--blue);
+}
+.dash-main{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:16px;overflow:hidden;
+}
+.dash-header{
+  padding:1rem 1.25rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg3);
+}
+.dash-header-title{font-size:0.85rem;font-weight:600}
+.dash-header-meta{font-size:0.7rem;color:var(--text3)}
+.dash-kpi-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-bottom:1px solid var(--border);
+}
+.dash-kpi{padding:1rem 1.25rem;border-right:1px solid var(--border)}
+.dash-kpi:last-child{border-right:none}
+.dash-kpi-l{font-size:0.68rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em}
+.dash-kpi-v{font-size:1.4rem;font-weight:700;letter-spacing:-0.03em;margin-top:0.1rem}
+.dash-kpi-ch{font-size:0.7rem;margin-top:0.1rem}
+.dash-content{display:grid;grid-template-columns:2fr 1fr;gap:0}
+.dash-chart-section{padding:1.25rem;border-right:1px solid var(--border)}
+.dash-chart-section-title{font-size:0.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem}
+.dash-side{padding:1.25rem}
+.region-list{display:flex;flex-direction:column;gap:0.6rem;margin-top:0.5rem}
+.region-item{display:flex;align-items:center;gap:0.75rem;font-size:0.8rem}
+.region-bar-bg{flex:1;height:6px;border-radius:3px;background:var(--border);overflow:hidden}
+.region-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.region-val{font-size:0.7rem;color:var(--text3);white-space:nowrap}
+
+/* LINES CHART */
+.line-chart-svg{width:100%;height:120px}
+
+/* HOW IT WORKS */
+.steps{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  position:relative;margin-top:3rem;
+}
+.step{text-align:center;padding:1.5rem 1rem;position:relative}
+.step::after{
+  content:'';position:absolute;top:2rem;left:calc(50% + 1.5rem);right:calc(-50% + 1.5rem);
+  height:1px;background:linear-gradient(90deg,var(--border2),var(--border));
+}
+.step:last-child::after{display:none}
+.step-num{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.85rem;font-weight:700;margin:0 auto 1rem;
+  background:var(--surface);border:1px solid var(--border2);
+  color:var(--blue);
+}
+.step-h{font-size:0.85rem;font-weight:600;margin-bottom:0.3rem}
+.step-p{font-size:0.75rem;color:var(--text2);line-height:1.5}
+
+/* RESULTS */
+.results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.res-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:1.5rem;
+}
+.res-num{
+  font-size:2.5rem;font-weight:700;letter-spacing:-0.04em;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.res-h{font-size:0.85rem;font-weight:600;margin-top:0.25rem;margin-bottom:0.4rem}
+.res-p{font-size:0.78rem;color:var(--text2);line-height:1.5}
+
+/* INDUSTRIES */
+.ind-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0.75rem;margin-top:2.5rem}
+.ind-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:1.25rem 0.75rem;text-align:center;
+  transition:all .2s;
+}
+.ind-card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.ind-icon{font-size:1.5rem;margin-bottom:0.5rem}
+.ind-label{font-size:0.72rem;font-weight:500;color:var(--text2)}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.testi-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:1.5rem;
+}
+.testi-stars{color:var(--amber);font-size:0.85rem;margin-bottom:0.75rem;letter-spacing:2px}
+.testi-text{font-size:0.82rem;color:var(--text2);line-height:1.65;margin-bottom:1rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:0.75rem}
+.testi-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;font-weight:700;color:#fff;flex-shrink:0;
+}
+.testi-name{font-size:0.82rem;font-weight:600}
+.testi-role{font-size:0.72rem;color:var(--text3)}
+
+/* CTA */
+.cta-section{
+  text-align:center;padding:6rem 1.5rem;
+  position:relative;overflow:hidden;
+}
+.cta-inner{
+  max-width:700px;margin:0 auto;
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:24px;padding:4rem 3rem;position:relative;
+}
+.cta-inner::before{
+  content:'';position:absolute;inset:-1px;border-radius:24px;
+  background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(139,92,246,0.3));
+  z-index:-1;
+}
+.cta-h{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;letter-spacing:-0.04em;line-height:1.1;margin-bottom:1rem}
+.cta-p{font-size:0.95rem;color:var(--text2);margin-bottom:2rem;font-weight:300}
+.cta-btns{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{
+  border-top:1px solid var(--border);padding:2rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:0.78rem;color:var(--text3)}
+.footer-links{display:flex;gap:1.5rem;font-size:0.78rem;color:var(--text3)}
+.footer-links a:hover{color:var(--text)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pulse{
+  0%,100%{opacity:1}
+  50%{opacity:0.5}
+}
+.animate-pulse{animation:pulse 2s infinite}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+
+/* MONO */
+.mono{font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--text3)}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  .nav-links{display:none}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .problems-grid,.services-grid,.results-grid,.testi-grid{grid-template-columns:1fr}
+  .ind-grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:1fr;gap:1rem}
+  .step::after{display:none}
+  .dash-body{grid-template-columns:1fr 1fr}
+  .dash-kpi-row{grid-template-columns:repeat(2,1fr)}
+  .dash-content{grid-template-columns:1fr}
+  .dash-chart-section{border-right:none;border-bottom:1px solid var(--border)}
+  .cta-inner{padding:2.5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">SE</div>
+    StratEdge
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#dashboards">Dashboards</a>
+    <a href="#results">Results</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Book a Demo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid-bg"></div>
+  <div class="glow-blue" style="width:600px;height:600px;top:-200px;left:50%;transform:translateX(-50%)"></div>
+  <div class="glow-purple" style="width:400px;height:400px;top:30%;left:10%"></div>
+
+  <div class="hero-badge">
+    <span class="badge-dot animate-pulse"></span>
+    Now serving FMCG distributors across India
+  </div>
+
+  <h1>Intelligence Behind<br/><span>Distribution</span></h1>
+  <p class="hero-sub">StratEdge helps FMCG distributors and SME businesses unlock growth through modern business intelligence systems — Power BI dashboards, KPI tracking, and operational analytics.</p>
+
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Demo →</button>
+    <button class="btn-ghost" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore Solutions</button>
+  </div>
+
+  <!-- DASHBOARD PREVIEW -->
+  <div class="dash-preview">
+    <div class="dash-topbar">
+      <div class="dash-dot" style="background:#ef4444"></div>
+      <div class="dash-dot" style="background:#f59e0b"></div>
+      <div class="dash-dot" style="background:#10b981"></div>
+      <span class="dash-title mono">StratEdge Analytics — Executive Dashboard</span>
+    </div>
+    <div class="dash-body">
+      <div class="kpi-card">
+        <div class="kpi-label">Monthly Revenue</div>
+        <div class="kpi-val">₹48.2L</div>
+        <div class="kpi-change kpi-up">↑ 12.4% vs last month</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active SKUs</div>
+        <div class="kpi-val">1,247</div>
+        <div class="kpi-change kpi-up">↑ 8 new this week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Dead Stock %</div>
+        <div class="kpi-val">3.2%</div>
+        <div class="kpi-change kpi-up">↓ 4.1% improvement</div>
+      </div>
+      <div class="dash-chart-row">
+        <div class="chart-card">
+          <div class="chart-label">Sales Trend — Last 8 Weeks</div>
+          <div class="bar-chart">
+            <div class="bar" style="height:45%"></div>
+            <div class="bar" style="height:60%"></div>
+            <div class="bar" style="height:52%"></div>
+            <div class="bar" style="height:75%"></div>
+            <div class="bar" style="height:68%"></div>
+            <div class="bar" style="height:88%"></div>
+            <div class="bar" style="height:72%"></div>
+            <div class="bar" style="height:95%"></div>
+          </div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-label">Revenue Split</div>
+          <div class="pie-wrap">
+            <svg class="pie-svg" width="80" height="80" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="30" fill="none" stroke="#1e2440" stroke-width="12"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="#3b82f6" stroke-width="12" stroke-dasharray="94 95" stroke-dashoffset="-70" stroke-linecap="round"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="#8b5cf6" stroke-width="12" stroke-dasharray="38 95" stroke-dashoffset="-164" stroke-linecap="round"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="#06b6d4" stroke-width="12" stroke-dasharray="20 95" stroke-dashoffset="-202" stroke-linecap="round"/>
+            </svg>
+            <div class="pie-legend">
+              <div class="pie-leg-item"><div class="pie-dot" style="background:#3b82f6"></div>FMCG 50%</div>
+              <div class="pie-leg-item"><div class="pie-dot" style="background:#8b5cf6"></div>Grocery 26%</div>
+              <div class="pie-leg-item"><div class="pie-dot" style="background:#06b6d4"></div>Beverages 14%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="padding:2rem 1.5rem 4rem">
+  <div class="container">
+    <div class="stats-row reveal">
+      <div class="stat-item">
+        <div class="stat-num">40%</div>
+        <div class="stat-label">Average reduction in dead stock</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3×</div>
+        <div class="stat-label">Faster reporting cycles</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₹12L+</div>
+        <div class="stat-label">Recovered per year via credit analytics</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Client dashboard adoption rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMS -->
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">The Problem</span>
+      <h2 class="section-h">Traditional distributors are<br/>flying blind</h2>
+      <p class="section-sub">Most FMCG and wholesale businesses run on spreadsheets, gut feel, and delayed reports — missing millions in inefficiencies every year.</p>
+    </div>
+    <div class="problems-grid reveal">
+      <div class="prob-card">
+        <div class="prob-icon" style="background:rgba(239,68,68,0.1)">📦</div>
+        <div class="prob-h">Inventory Blind Spots</div>
+        <div class="prob-p">Dead stock piles up while fast-moving items go out of stock. No real-time inventory visibility means constant losses.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:rgba(245,158,11,0.1)">💸</div>
+        <div class="prob-h">Credit Leakage</div>
+        <div class="prob-p">Outstanding receivables go untracked. No alerts, no aging analysis — cash flow suffers and collections are chaotic.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:rgba(139,92,246,0.1)">📊</div>
+        <div class="prob-h">Manual Reporting Chaos</div>
+        <div class="prob-p">Hours wasted in Excel every week. Data is stale before it reaches decision-makers. No single source of truth.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:rgba(59,130,246,0.1)">🎯</div>
+        <div class="prob-h">Poor Sales Visibility</div>
+        <div class="prob-p">Which products, regions, or salespersons are underperforming? Without analytics, there's no way to know — or fix it.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:rgba(6,182,212,0.1)">🔮</div>
+        <div class="prob-h">No Demand Forecasting</div>
+        <div class="prob-p">Seasonal spikes catch businesses off-guard. Over-ordering or under-ordering eats margins and damages retailer relationships.</div>
+      </div>
+      <div class="prob-card">
+        <div class="prob-icon" style="background:rgba(16,185,129,0.1)">⚡</div>
+        <div class="prob-h">Slow Decision-Making</div>
+        <div class="prob-p">By the time data is compiled and understood, the window for action has passed. Reactive, not proactive, management.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Our Solutions</span>
+      <h2 class="section-h">Analytics built for<br/>the real economy</h2>
+      <p class="section-sub">End-to-end business intelligence consulting tailored to FMCG distributors, wholesalers, and SME trading businesses.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="svc-card">
+        <div class="svc-icon">📈</div>
+        <div class="svc-h">Sales Intelligence</div>
+        <div class="svc-p">Real-time sales tracking by SKU, territory, salesperson, and retailer. Identify what's growing and what's lagging — instantly.</div>
+        <div class="svc-tag">Power BI</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🏭</div>
+        <div class="svc-h">Inventory Analytics</div>
+        <div class="svc-p">Live stock heatmaps, dead stock detection, reorder alerts, and warehouse utilization dashboards that save lakhs every quarter.</div>
+        <div class="svc-tag">AI-Powered</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🏪</div>
+        <div class="svc-h">Retail Insights</div>
+        <div class="svc-p">Understand outlet performance, billing frequency, scheme compliance, and retailer-level profitability across your distribution network.</div>
+        <div class="svc-tag">Geo Analytics</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">💳</div>
+        <div class="svc-h">Credit Tracking</div>
+        <div class="svc-p">Real-time receivables aging, overdue alerts, credit limit monitoring, and collection efficiency dashboards to protect cash flow.</div>
+        <div class="svc-tag">Risk Engine</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🔮</div>
+        <div class="svc-h">Demand Forecasting</div>
+        <div class="svc-p">AI-driven demand prediction using historical data, seasonality, and market trends — stop over-stocking and under-stocking forever.</div>
+        <div class="svc-tag">ML Models</div>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon">🎯</div>
+        <div class="svc-h">Executive Dashboards</div>
+        <div class="svc-p">One screen. All your KPIs. Live executive command center giving leadership total visibility without wading through spreadsheets.</div>
+        <div class="svc-tag">C-Suite Ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD SHOWCASE -->
+<section id="dashboards" style="background:var(--bg2)">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Live Dashboard Preview</span>
+      <h2 class="section-h">See what your business<br/>looks like with StratEdge</h2>
+      <p class="section-sub">Real Power BI-grade dashboards built specifically for FMCG distribution operations.</p>
+    </div>
+    <div class="dash-showcase reveal">
+      <div class="dash-tabs">
+        <button class="dash-tab active" onclick="setTab(this,'sales')">Sales Overview</button>
+        <button class="dash-tab" onclick="setTab(this,'inventory')">Inventory</button>
+        <button class="dash-tab" onclick="setTab(this,'credit')">Credit Tracking</button>
+      </div>
+      <div class="dash-main" id="dash-main-panel">
+        <div class="dash-header">
+          <span class="dash-header-title">Sales Intelligence Dashboard — FY 2024–25</span>
+          <span class="dash-header-meta mono">Last updated: 2 min ago · Auto-refresh ON</span>
+        </div>
+        <div class="dash-kpi-row">
+          <div class="dash-kpi">
+            <div class="dash-kpi-l">Total Revenue</div>
+            <div class="dash-kpi-v" style="color:var(--blue2)">₹4.82 Cr</div>
+            <div class="dash-kpi-ch kpi-up">↑ 14.2% YoY</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="dash-kpi-l">Billed Outlets</div>
+            <div class="dash-kpi-v" style="color:var(--cyan)">2,341</div>
+            <div class="dash-kpi-ch kpi-up">↑ 187 new</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="dash-kpi-l">Lines per Bill</div>
+            <div class="dash-kpi-v" style="color:var(--purple2)">8.4</div>
+            <div class="dash-kpi-ch kpi-up">↑ 1.2 pts</div>
+          </div>
+          <div class="dash-kpi">
+            <div class="dash-kpi-l">Fill Rate</div>
+            <div class="dash-kpi-v" style="color:var(--green)">96.8%</div>
+            <div class="dash-kpi-ch kpi-up">↑ 2.1%</div>
+          </div>
+        </div>
+        <div class="dash-content">
+          <div class="dash-chart-section">
+            <div class="dash-chart-section-title">Weekly Sales Performance</div>
+            <svg class="line-chart-svg" viewBox="0 0 500 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/>
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,80 L60,65 L120,55 L180,45 L240,50 L300,35 L360,28 L420,20 L500,15" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>
+              <path d="M0,80 L60,65 L120,55 L180,45 L240,50 L300,35 L360,28 L420,20 L500,15 L500,100 L0,100Z" fill="url(#lineGrad)"/>
+              <path d="M0,85 L60,80 L120,75 L180,78 L240,72 L300,68 L360,65 L420,60 L500,55" fill="none" stroke="#8b5cf6" stroke-width="1.5" stroke-dasharray="4,3" stroke-linecap="round"/>
+            </svg>
+            <div style="display:flex;gap:1.5rem;margin-top:0.5rem">
+              <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--text3)"><span style="display:inline-block;width:12px;height:2px;background:var(--blue)"></span>Actual</div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:0.7rem;color:var(--text3)"><span style="display:inline-block;width:12px;height:2px;background:var(--purple);opacity:0.6;border-top:2px dashed var(--purple)"></span>Target</div>
+            </div>
+          </div>
+          <div class="dash-side">
+            <div class="dash-chart-section-title">Region Performance</div>
+            <div class="region-list">
+              <div class="region-item">
+                <span style="font-size:0.75rem;color:var(--text2);width:60px">North</span>
+                <div class="region-bar-bg"><div class="region-bar-fill" style="width:88%"></div></div>
+                <span class="region-val">₹1.82Cr</span>
+              </div>
+              <div class="region-item">
+                <span style="font-size:0.75rem;color:var(--text2);width:60px">West</span>
+                <div class="region-bar-bg"><div class="region-bar-fill" style="width:72%"></div></div>
+                <span class="region-val">₹1.41Cr</span>
+              </div>
+              <div class="region-item">
+                <span style="font-size:0.75rem;color:var(--text2);width:60px">South</span>
+                <div class="region-bar-bg"><div class="region-bar-fill" style="width:55%"></div></div>
+                <span class="region-val">₹0.98Cr</span>
+              </div>
+              <div class="region-item">
+                <span style="font-size:0.75rem;color:var(--text2);width:60px">East</span>
+                <div class="region-bar-bg"><div class="region-bar-fill" style="width:32%"></div></div>
+                <span class="region-val">₹0.61Cr</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Our Process</span>
+      <h2 class="section-h">From messy data to<br/>clear decisions</h2>
+      <p class="section-sub">A structured consulting methodology that delivers production-grade analytics — typically within 3–6 weeks.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-h">Discovery</div>
+        <div class="step-p">Deep-dive into your business, data sources, operations, and KPI goals.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-h">Data Audit</div>
+        <div class="step-p">Assess data quality, ERP integrations, and existing reporting processes.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-h">Dashboard Build</div>
+        <div class="step-p">Design and build Power BI dashboards tailored to your exact workflows.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-h">Deployment</div>
+        <div class="step-p">Go live with training, access setup, and automated data refresh pipelines.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-h">Optimization</div>
+        <div class="step-p">Ongoing support, new KPIs, and continuous improvement of your analytics stack.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Industries</span>
+      <h2 class="section-h">Built for the businesses<br/>that move India</h2>
+    </div>
+    <div class="ind-grid reveal">
+      <div class="ind-card">
+        <div class="ind-icon">🛒</div>
+        <div class="ind-label">FMCG Distribution</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🏭</div>
+        <div class="ind-label">Wholesale Trade</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🏪</div>
+        <div class="ind-label">Retail Chains</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">🚚</div>
+        <div class="ind-label">Logistics & Delivery</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">📦</div>
+        <div class="ind-label">Supply Chain</div>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon">💼</div>
+        <div class="ind-label">SME Trading</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-tag">Client Results</span>
+      <h2 class="section-h">Numbers that speak<br/>for themselves</h2>
+      <p class="section-sub">Real outcomes from businesses that replaced spreadsheets with StratEdge intelligence systems.</p>
+    </div>
+    <div class="results-grid reveal">
+      <div class="res-card">
+        <div class="res-num">↓ 40%</div>
+        <div class="res-h">Dead Stock Reduction</div>
+        <div class="res-p">A Tata FMCG distributor in UP reduced dead stock from ₹18L to ₹11L in 60 days using our inventory heat maps and reorder alerts.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-num">3× Faster</div>
+        <div class="res-h">Reporting Cycles</div>
+        <div class="res-p">Weekly MIS reports that used to take 8 hours now auto-generate in under 15 minutes with live Power BI dashboards.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-num">₹12L+</div>
+        <div class="res-h">Recovered Receivables</div>
+        <div class="res-p">Credit aging dashboards helped a mid-size wholesaler recover ₹12.4L in overdue payments within the first quarter.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-num">+18%</div>
+        <div class="res-h">Sales Efficiency</div>
+        <div class="res-p">Route and territory analytics enabled a 6-person sales team to increase productive calls by 18% without adding headcount.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-num">96%</div>
+        <div class="res-h">Forecast Accuracy</div>
+        <div class="res-p">Demand forecasting models achieved 96% accuracy across 800+ SKUs for a beverage distributor during peak season.</div>
+      </div>
+      <div class="res-card">
+        <div class="res-num">Day 1</div>
+        <div class="res-h">Insights from Day One</div>
+        <div class="res-p">Most clients see meaningful dashboard insights on the first day of deployment — not weeks later after training and setup.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="center reveal">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-h">What our clients say</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"StratEdge transformed how I run my distribution business. I can now see which outlets are underperforming in real time — something I couldn't do in 20 years of business."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">RK</div>
+          <div>
+            <div class="testi-name">Rajesh Kumar</div>
+            <div class="testi-role">Tata FMCG Distributor, Lucknow</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"The credit tracking dashboard alone saved us over ₹8 lakhs in the first quarter. We now know exactly who owes what and when. Collections have never been this organized."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">PS</div>
+          <div>
+            <div class="testi-name">Pradeep Sharma</div>
+            <div class="testi-role">Wholesale Trader, Kanpur</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"My weekly MIS used to take my team half a day every Monday. Now it's live 24/7. StratEdge didn't just give us dashboards — they gave us a completely new way to manage the business."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">AM</div>
+          <div>
+            <div class="testi-name">Anita Mehrotra</div>
+            <div class="testi-role">Regional Distributor, Agra</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center" class="reveal">
+      <div>
+        <span class="section-tag">About StratEdge</span>
+        <h2 class="section-h">Built by people who understand distribution</h2>
+        <p style="font-size:0.9rem;color:var(--text2);line-height:1.8;margin-bottom:1.25rem;font-weight:300">
+          StratEdge was born from a simple observation: traditional FMCG distributors and wholesalers are running billion-rupee operations on spreadsheets and WhatsApp forwards — completely blind to the data that could transform their business.
+        </p>
+        <p style="font-size:0.9rem;color:var(--text2);line-height:1.8;margin-bottom:1.5rem;font-weight:300">
+          We exist to bring enterprise-grade business intelligence to the real economy — the distributors, wholesalers, and SME traders who form the backbone of Indian commerce.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.75rem">
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem">
+            <span style="color:var(--green)">✓</span> Built for non-technical business owners
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem">
+            <span style="color:var(--green)">✓</span> Industry-specific KPI frameworks
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem">
+            <span style="color:var(--green)">✓</span> Hands-on deployment and training
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem">
+            <span style="color:var(--green)">✓</span> Ongoing analytics partnership
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem">
+          <div style="font-size:2rem;font-weight:700;color:var(--blue2);letter-spacing:-0.04em">2024</div>
+          <div style="font-size:0.8rem;color:var(--text3);margin-top:0.25rem">Founded</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem">
+          <div style="font-size:2rem;font-weight:700;color:var(--cyan);letter-spacing:-0.04em">50+</div>
+          <div style="font-size:0.8rem;color:var(--text3);margin-top:0.25rem">KPIs tracked</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem">
+          <div style="font-size:2rem;font-weight:700;color:var(--purple2);letter-spacing:-0.04em">6 wk</div>
+          <div style="font-size:0.8rem;color:var(--text3);margin-top:0.25rem">Avg. deployment</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem">
+          <div style="font-size:2rem;font-weight:700;color:var(--green);letter-spacing:-0.04em">100%</div>
+          <div style="font-size:0.8rem;color:var(--text3);margin-top:0.25rem">Client retention</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="glow-blue" style="width:500px;height:500px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  <div class="cta-inner reveal">
+    <h2 class="cta-h">Ready to modernize your<br/><span style="background:linear-gradient(135deg,var(--blue2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent">distribution business?</span></h2>
+    <p class="cta-p">Book a free 30-minute discovery call. We'll audit your current reporting, identify quick wins, and show you what your business looks like with real analytics.</p>
+    <div class="cta-btns">
+      <button class="btn-primary" style="font-size:0.95rem;padding:0.75rem 1.6rem">Schedule Consultation →</button>
+      <button class="btn-ghost" style="font-size:0.95rem;padding:0.75rem 1.6rem">Get Demo Dashboard</button>
+    </div>
+    <div style="margin-top:2rem;display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap">
+      <div style="font-size:0.75rem;color:var(--text3);display:flex;align-items:center;gap:6px"><span style="color:var(--green)">✓</span> Free discovery call</div>
+      <div style="font-size:0.75rem;color:var(--text3);display:flex;align-items:center;gap:6px"><span style="color:var(--green)">✓</span> No commitment required</div>
+      <div style="font-size:0.75rem;color:var(--text3);display:flex;align-items:center;gap:6px"><span style="color:var(--green)">✓</span> Results within 6 weeks</div>
+    </div>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap">
+      <a href="mailto:hello@stratedge.in" style="font-size:0.8rem;color:var(--text3);display:flex;align-items:center;gap:6px">✉ hello@stratedge.in</a>
+      <a href="https://wa.me/91XXXXXXXXXX" style="font-size:0.8rem;color:var(--text3);display:flex;align-items:center;gap:6px">💬 WhatsApp us</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo">
+    <div class="logo-icon">SE</div>
+    StratEdge
+    <span style="font-size:0.75rem;color:var(--text3);font-weight:400;margin-left:0.5rem">— Intelligence Behind Distribution</span>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#dashboards">Dashboards</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 StratEdge. All rights reserved.</div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(r => observer.observe(r));
+
+// Dashboard tabs
+const dashContent = {
+  sales: {
+    title: 'Sales Intelligence Dashboard — FY 2024–25',
+    kpis: [
+      { l:'Total Revenue', v:'₹4.82 Cr', ch:'↑ 14.2% YoY', col:'var(--blue2)', up:true },
+      { l:'Billed Outlets', v:'2,341', ch:'↑ 187 new', col:'var(--cyan)', up:true },
+      { l:'Lines per Bill', v:'8.4', ch:'↑ 1.2 pts', col:'var(--purple2)', up:true },
+      { l:'Fill Rate', v:'96.8%', ch:'↑ 2.1%', col:'var(--green)', up:true },
+    ],
+    regions:[
+      { name:'North', pct:88, val:'₹1.82Cr' },
+      { name:'West', pct:72, val:'₹1.41Cr' },
+      { name:'South', pct:55, val:'₹0.98Cr' },
+      { name:'East', pct:32, val:'₹0.61Cr' },
+    ]
+  },
+  inventory: {
+    title: 'Inventory Intelligence Dashboard — Live',
+    kpis: [
+      { l:'Total SKUs', v:'1,247', ch:'↑ 8 new', col:'var(--blue2)', up:true },
+      { l:'Dead Stock %', v:'3.2%', ch:'↓ 4.1% improved', col:'var(--green)', up:true },
+      { l:'Reorder Alerts', v:'43', ch:'Needs attention', col:'var(--amber)', up:false },
+      { l:'Warehouse Fill', v:'74%', ch:'Optimal range', col:'var(--cyan)', up:true },
+    ],
+    regions:[
+      { name:'Electronics', pct:92, val:'₹2.1Cr' },
+      { name:'Beverages', pct:78, val:'₹1.8Cr' },
+      { name:'Personal Care', pct:65, val:'₹1.2Cr' },
+      { name:'Food', pct:81, val:'₹1.6Cr' },
+    ]
+  },
+  credit: {
+    title: 'Credit & Receivables Dashboard — Current',
+    kpis: [
+      { l:'Total Outstanding', v:'₹38.4L', ch:'↓ 6.2% vs last month', col:'var(--blue2)', up:true },
+      { l:'Overdue (>60d)', v:'₹8.1L', ch:'↑ Needs action', col:'var(--red)', up:false },
+      { l:'Collection Rate', v:'91.4%', ch:'↑ 3.2%', col:'var(--green)', up:true },
+      { l:'At-Risk Parties', v:'14', ch:'Flagged for review', col:'var(--amber)', up:false },
+    ],
+    regions:[
+      { name:'0–30 days', pct:95, val:'₹18.2L' },
+      { name:'31–60 days', pct:60, val:'₹12.1L' },
+      { name:'61–90 days', pct:30, val:'₹5.4L' },
+      { name:'>90 days', pct:15, val:'₹2.7L' },
+    ]
+  }
+};
+
+function setTab(el, tab) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  const d = dashContent[tab];
+  const panel = document.getElementById('dash-main-panel');
+  const kpiRow = panel.querySelector('.dash-kpi-row');
+  kpiRow.innerHTML = d.kpis.map(k => `
+    <div class="dash-kpi">
+      <div class="dash-kpi-l">${k.l}</div>
+      <div class="dash-kpi-v" style="color:${k.col}">${k.v}</div>
+      <div class="dash-kpi-ch ${k.up ? 'kpi-up' : 'kpi-down'}">${k.ch}</div>
+    </div>
+  `).join('');
+  panel.querySelector('.dash-header-title').textContent = d.title;
+  const regionList = panel.querySelector('.region-list');
+  regionList.innerHTML = d.regions.map(r => `
+    <div class="region-item">
+      <span style="font-size:0.75rem;color:var(--text2);width:80px">${r.name}</span>
+      <div class="region-bar-bg"><div class="region-bar-fill" style="width:${r.pct}%"></div></div>
+      <span class="region-val">${r.val}</span>
+    </div>
+  `).join('');
+}
+
+// Animate stats counter
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const text = el.textContent;
+    el.style.opacity = '0';
+    const obs = new IntersectionObserver(entries => {
+      if(entries[0].isIntersecting) { el.style.opacity = '1'; obs.disconnect(); }
+    });
+    obs.observe(el);
+  });
+}
+animateCounters();
+</script>
+</body>
+</html>
